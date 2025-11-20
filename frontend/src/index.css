@@ -1,6 +1,317 @@
-/* frontend/src/index.css */
-body { background:#f8f9fb; color:#111; margin:0; font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
-input { padding:8px; margin:6px 0; border:1px solid #ddd; border-radius:6px; }
-button { padding:8px 12px; margin-left:6px; border-radius:6px; border:none; cursor:pointer; background:#3b82f6; color:white; }
-form { margin-bottom:16px; }
-a { color: inherit; text-decoration: none; margin-right: 8px; }
+/* -------------------------------------------------------
+   BASE / RESET
+------------------------------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter",
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--page-bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* -------------------------------------------------------
+   THEME VARIABLES (DARK MODE DEFAULT)
+------------------------------------------------------- */
+:root {
+  --page-bg: #0f1115;
+  --surface: #13151a;
+
+  --text: #e6e6e6;
+  --muted: #8b8b8b;
+
+  --card-dark: #0c0e13;
+  --glass: rgba(255, 255, 255, 0.04);
+
+  --accent: #007aff;        /* Apple Blue */
+  --accent-700: #0066d6;
+
+  --border-light: rgba(255,255,255,0.08);
+}
+
+/* -------------------------------------------------------
+   TRUE APPLE LIGHT MODE
+------------------------------------------------------- */
+.theme-light {
+  --page-bg: #f2f3f5;
+  --surface: #ffffff;
+
+  --text: #111111;
+  --muted: #666;
+
+  --card-dark: #ffffff;
+  --glass: rgba(0,0,0,0.05);
+
+  --accent: #007aff;
+  --accent-700: #0066d6;
+
+  --border-light: rgba(0,0,0,0.08);
+}
+
+/* HERO + TIP CARDS GET EXTRA WHITE TREATMENT */
+.theme-light .hero,
+.theme-light .tip-card,
+.theme-light .card {
+  background: #ffffff !important;
+  border-color: rgba(0,0,0,0.06) !important;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.06) !important;
+}
+
+/* HEADER LIGHTMODE */
+.theme-light .app-header {
+  background: rgba(255,255,255,0.8) !important;
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+
+/* -------------------------------------------------------
+   LAYOUT HELPERS
+------------------------------------------------------- */
+.container {
+  width: min(1100px, 90%);
+  margin: 0 auto;
+}
+
+.center {
+  text-align: center;
+}
+
+/* -------------------------------------------------------
+   HEADER
+------------------------------------------------------- */
+.app-header {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  backdrop-filter: blur(20px);
+  background: rgba(15,17,21,0.6);
+  z-index: 20;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+}
+
+.header-nav a {
+  margin: 0 8px;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 8px 10px;
+  border-radius: 8px;
+  transition: background 0.2s ease;
+}
+
+.header-nav a:hover {
+  background: var(--glass);
+}
+
+.theme-toggle {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-light);
+  background: var(--glass);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* LOGO TEXT */
+.brand-title {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.brand-sub {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* -------------------------------------------------------
+   HERO SECTION
+------------------------------------------------------- */
+.hero-wrap {
+  padding: 40px 0 10px;
+}
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 42px;
+  border-radius: 24px;
+  background: var(--card-dark);
+  box-shadow: 0 22px 48px rgba(0,0,0,0.45);
+  border: 1px solid var(--border-light);
+}
+
+.hero-left {
+  flex: 1.1;
+}
+
+.hero-title {
+  font-size: 44px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.hero-sub {
+  font-size: 17px;
+  color: var(--muted);
+  line-height: 1.55;
+  max-width: 550px;
+}
+
+.cta-row {
+  margin-top: 26px;
+  display: flex;
+  gap: 14px;
+}
+
+/* TIP CARD */
+.tip-card {
+  width: 310px;
+  padding: 26px;
+  background: var(--card-dark);
+  border-radius: 20px;
+  border: 1px solid var(--border-light);
+  box-shadow: 0 16px 36px rgba(0,0,0,0.4);
+}
+
+/* -------------------------------------------------------
+   CARDS (GENERIC)
+------------------------------------------------------- */
+.card {
+  background: var(--surface);
+  border-radius: 18px;
+  padding: 22px;
+  border: 1px solid var(--border-light);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+  margin-top: 14px;
+}
+
+/* -------------------------------------------------------
+   BUTTONS
+------------------------------------------------------- */
+.btn,
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 15px;
+  border: none;
+}
+
+.btn-primary,
+.button-primary {
+  background: var(--accent);
+  color: #fff;
+  transition: background 0.2s ease;
+}
+
+.btn-primary:hover,
+.button-primary:hover {
+  background: var(--accent-700);
+}
+
+.btn-ghost,
+.button-ghost {
+  background: transparent;
+  border: 1px solid var(--border-light);
+  color: var(--text);
+}
+
+.btn-ghost:hover,
+.button-ghost:hover {
+  background: var(--glass);
+}
+
+/* -------------------------------------------------------
+   INPUTS
+------------------------------------------------------- */
+.input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-light);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 15px;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* -------------------------------------------------------
+   TODO ITEMS
+------------------------------------------------------- */
+.todo-item {
+  padding: 12px 12px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 10px 0;
+}
+
+/* -------------------------------------------------------
+   SETTINGS PAGE
+------------------------------------------------------- */
+.small {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 4px;
+  display: inline-block;
+}
+
+/* -------------------------------------------------------
+   FOOTER
+------------------------------------------------------- */
+.app-footer {
+  margin-top: 40px;
+  padding: 26px 0;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* -------------------------------------------------------
+   ANIMATIONS
+------------------------------------------------------- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeUp {
+  animation: fadeUp 0.55s ease forwards;
+}
